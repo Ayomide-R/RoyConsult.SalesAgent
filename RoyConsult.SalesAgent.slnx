@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="RoyConsult.SalesAgent.Core/RoyConsult.SalesAgent.Core.csproj" />
+  <Project Path="RoyConsult.SalesAgent.Dashboard/RoyConsult.SalesAgent.Dashboard.csproj" />
+  <Project Path="RoyConsult.SalesAgent.Designer/RoyConsult.SalesAgent.Designer.csproj" />
+  <Project Path="RoyConsult.SalesAgent.Scout/RoyConsult.SalesAgent.Scout.csproj" />
+  <Project Path="RoyConsult.SalesAgent.Tests/RoyConsult.SalesAgent.Tests.csproj" />
+</Solution>

@@ -1,0 +1,126 @@
+@page "/"
+@using Microsoft.EntityFrameworkCore
+@using RoyConsult.SalesAgent.Core.Data
+@using RoyConsult.SalesAgent.Core.Models
+@inject RoyConsultDbContext DbContext
+
+<PageTitle>Roy Consult Dashboard</PageTitle>
+
+<div class="dashboard-header">
+    <h1>Sales Agent Overview</h1>
+    <p class="subtitle">Real-time pipeline monitoring and financials</p>
+</div>
+
+<div class="metrics-grid">
+    <div class="metric-card">
+        <h3>Total Leads</h3>
+        <p class="number">@TotalLeads</p>
+    </div>
+    <div class="metric-card">
+        <h3>Emails Sent</h3>
+        <p class="number">@EmailsSent</p>
+    </div>
+    <div class="metric-card highlight">
+        <h3>Pipeline Value</h3>
+        <p class="number">$@(EmailsSent * 150)</p>
+        <span class="note">Assuming avg $150/lead conversion</span>
+    </div>
+</div>
+
+<div class="table-container">
+    <h2>Recent Leads Pipeline</h2>
+    
+    @if (Leads == null)
+    {
+        <p><em>Loading data...</em></p>
+    }
+    else if (!Leads.Any())
+    {
+        <p class="empty-state">No leads available yet. The Scout is still hunting!</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Business Name</th>
+                    <th>Suggested Domain</th>
+                    <th>Scraped Email</th>
+                    <th>Status</th>
+                    <th>Date Discovered</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var lead in Leads)
+                {
+                    <tr>
+                        <td><strong>@lead.BusinessName</strong></td>
+                        <td>@(lead.SuggestedDomainName ?? "Pending AI...")</td>
+                        <td><a href="mailto:@lead.ScrapedEmail">@lead.ScrapedEmail</a></td>
+                        <td>
+                            @if(lead.EmailCampaign != null)
+                            {
+                                <span class="badge badge-@(lead.EmailCampaign.Status.ToString().ToLower())">
+                                    @lead.EmailCampaign.Status
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-pending">New Lead</span>
+                            }
+                        </td>
+                        <td>@lead.CreatedAt.ToString("MMM dd, yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<style>
+    .dashboard-header { margin-bottom: 2rem; }
+    h1 { font-weight: 800; font-size: 2.5rem; background: linear-gradient(135deg, #4f46e5, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
+    .subtitle { color: #64748b; font-size: 1.1rem; margin-top: 5px; }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    .metric-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+    .metric-card.highlight { background: linear-gradient(135deg, #1e293b, #0f172a); color: white; border: none; }
+    .metric-card.highlight h3 { color: #94a3b8; }
+    .metric-card h3 { margin: 0 0 10px 0; font-size: 1rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .number { font-size: 2.5rem; font-weight: 700; margin: 0; }
+    .note { font-size: 0.8rem; color: #94a3b8; display: block; margin-top: 5px; }
+
+    .table-container { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+    h2 { margin-top: 0; font-size: 1.25rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1rem; }
+    .table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: 12px 1rem; color: #64748b; font-weight: 600; border-bottom: 2px solid #e2e8f0; }
+    td { padding: 12px 1rem; border-bottom: 1px solid #e2e8f0; color: #334155; }
+    tr:last-child td { border-bottom: none; }
+    
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+    .badge-pending { background: #fef3c7; color: #d97706; }
+    .badge-sent { background: #e0e7ff; color: #4338ca; }
+    .badge-opened { background: #dcfce7; color: #15803d; }
+    .badge-replied { background: #fce7f3; color: #be185d; }
+    
+    .empty-state { text-align: center; padding: 3rem; color: #94a3b8; font-style: italic; }
+</style>
+
+@code {
+    private List<Lead>? Leads;
+    private int TotalLeads;
+    private int EmailsSent;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Leads = await DbContext.Leads
+            .Include(l => l.EmailCampaign)
+            .OrderByDescending(l => l.CreatedAt)
+            .Take(50)
+            .AsNoTracking()
+            .ToListAsync();
+
+        TotalLeads = await DbContext.Leads.CountAsync();
+        EmailsSent = await DbContext.EmailCampaigns.CountAsync(c => c.Status == CampaignStatus.Sent || c.Status == CampaignStatus.Opened || c.Status == CampaignStatus.Replied);
+    }
+}

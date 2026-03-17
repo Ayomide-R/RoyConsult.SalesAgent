@@ -1,0 +1,12 @@
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\bin\Debug\net10.0\RoyConsult.SalesAgent.Core.deps.json
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\bin\Debug\net10.0\RoyConsult.SalesAgent.Core.dll
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\bin\Debug\net10.0\RoyConsult.SalesAgent.Core.pdb
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\obj\Debug\net10.0\RoyConsult.SalesAgent.Core.csproj.AssemblyReference.cache
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\obj\Debug\net10.0\RoyConsult.SalesAgent.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\obj\Debug\net10.0\RoyConsult.SalesAgent.Core.AssemblyInfoInputs.cache
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\obj\Debug\net10.0\RoyConsult.SalesAgent.Core.AssemblyInfo.cs
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\obj\Debug\net10.0\RoyConsult.SalesAgent.Core.csproj.CoreCompileInputs.cache
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\obj\Debug\net10.0\RoyConsult.SalesAgent.Core.dll
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\obj\Debug\net10.0\refint\RoyConsult.SalesAgent.Core.dll
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\obj\Debug\net10.0\RoyConsult.SalesAgent.Core.pdb
+C:\Users\ROY\.gemini\antigravity\scratch\RoyConsultAgent\RoyConsult.SalesAgent.Core\obj\Debug\net10.0\ref\RoyConsult.SalesAgent.Core.dll

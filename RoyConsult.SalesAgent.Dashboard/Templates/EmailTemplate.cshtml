@@ -1,0 +1,41 @@
+@using RoyConsult.SalesAgent.Core.Models
+@model RoyConsult.SalesAgent.Core.Models.Lead
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; background-color: #f9f9f9; padding: 20px; }
+        .container { background-color: #fff; padding: 30px; border-radius: 8px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        h1 { color: #4f46e5; font-size: 24px; }
+        .mockup-container { margin: 20px 0; text-align: center; border: 1px solid #eee; border-radius: 8px; overflow: hidden; }
+        .mockup-container img { width: 100%; height: auto; display: block; }
+        .pricing { background-color: #f8fafc; padding: 20px; border-radius: 8px; margin-top: 20px; border-left: 4px solid #ec4899; }
+        .cta-btn { display: inline-block; padding: 12px 25px; background-color: #4f46e5; color: #fff; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hello @Model.BusinessName!</h1>
+        <p>We noticed you recently registered your business. Congratulations! However, we also saw you don't have a website yet.</p>
+        <p>A strong digital presence is crucial. We took the liberty of designing a potential homepage for you. We also checked, and the domain <strong>@(Model.SuggestedDomainName ?? Model.BusinessName.Replace(" ", "").ToLower() + ".com")</strong> is available!</p>
+
+        <div class="mockup-container">
+            <!-- CID maps to the inline attachment we will add in FluentEmail -->
+            <img src="cid:mockup-image" alt="Website Mockup" />
+        </div>
+
+        <div class="pricing">
+            <h3>Roy Consult Resource Packages</h3>
+            <p>We build premium, high-converting websites starting at just <strong>$30 – $50 per page</strong>.</p>
+            <ul>
+                <li>Responsive Design</li>
+                <li>Lightning Fast Load Times</li>
+                <li>SEO Optimized</li>
+            </ul>
+        </div>
+
+        <a href="https://royconsult.com/contact?lead=@Model.Id" class="cta-btn">Claim Your Website Today</a>
+    </div>
+</body>
+</html>
