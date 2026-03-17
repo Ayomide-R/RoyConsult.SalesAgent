@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+node_modules/
+.env
+appsettings.Development.json
+*.log
+playwright/
+.playwright/
